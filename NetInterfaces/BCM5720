@@ -1,0 +1,4 @@
+# Broadcom BCM5720 Ethernet. Unit 0 is the first enumerated PCI function.
+device=bcm5720.device
+unit=0
+configure=dhcp
