@@ -234,6 +234,9 @@ static APTR deviceInit(struct BcmBase* base asm("d0"), BPTR seglist asm("a0"), s
     InitSemaphore(&base->semaphore);
     initializeList(&base->units);
     struct Library* PCIEBase = OpenLibrary("pcie.library", 2);
+    if (!PCIEBase) {
+        PCIEBase = OpenLibrary("bcmpcie.library", 2);
+    }
 
     base->pci_base = PCIEBase;
     base->utility_base = OpenLibrary("utility.library", 36);
